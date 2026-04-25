@@ -444,7 +444,13 @@ std::string AndroidWindow::GetExternalStorageDirectory()
     }
 
     const char *path = jni->GetStringUTFChars(stringPath, nullptr);
-    return std::string(path) + "/chromium_tests_root";
+    if (path == nullptr)
+    {
+        return "";
+    }
+    std::string result = std::string(path) + "/chromium_tests_root";
+    jni->ReleaseStringUTFChars(stringPath, path);
+    return result;
 }
 
 // static
